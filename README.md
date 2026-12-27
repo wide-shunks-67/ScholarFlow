@@ -1,7 +1,6 @@
 # 🎓 ScholarFlow
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-scholarflow--psi.vercel.app-6366f1?style=for-the-badge&logo=vercel&logoColor=white)](https://scholarflow-psi.vercel.app/#/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![100% Client-Side](https://img.shields.io/badge/Architecture-100%25%20Client--Side-emerald.svg?style=for-the-badge)](#-highlights)
 
 > **🚀 Live Application:** [https://scholarflow-psi.vercel.app](https://scholarflow-psi.vercel.app)  
@@ -69,6 +68,17 @@ A focused workspace equipped with a vertical sidebar navigation system and four 
 - **1-Click CSV Export:** Export your complete application pipeline into a spreadsheet for offline backup.
 
 ---
+
+## Regenerate the faculty directory
+
+The source workbook is not included in the repository. With an authorized workbook available locally, install the optional script dependency and run:
+
+```bash
+python -m pip install openpyxl
+python scripts/clean_excel_dataset.py path/to/faculty.xlsx
+```
+
+The script writes `frontend/professors.json` and `frontend/professors_data.js` by default. Use `--output-dir` to choose another destination.
 
 ## 📂 Project Structure
 
