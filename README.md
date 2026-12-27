@@ -133,6 +133,4 @@ The bundled faculty directory includes names, institutions, research areas, and 
 
 ---
 
-## 📜 License
 
-A license file is not currently present in this repository. Add an explicit code license and document the faculty dataset’s reuse terms before inviting reuse.
