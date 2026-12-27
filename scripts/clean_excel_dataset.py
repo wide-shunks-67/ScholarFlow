@@ -1,9 +1,25 @@
-import openpyxl
+import argparse
 import json
 import re
+from pathlib import Path
 
-excel_path = r'C:\Users\Ansh\.gemini\antigravity\brain\f0a0d8f7-c227-4d79-b05b-6e3208fa5c65\.user_uploaded\media_1792909387743_037ec3fb.xlsx'
-wb = openpyxl.load_workbook(excel_path, data_only=True)
+import openpyxl
+
+parser = argparse.ArgumentParser(
+    description="Normalize a faculty workbook and write ScholarFlow's bundled data files."
+)
+parser.add_argument("input_excel", type=Path, help="Path to the source .xlsx workbook")
+parser.add_argument(
+    "--output-dir",
+    type=Path,
+    default=Path(__file__).resolve().parents[1] / "frontend",
+    help="Directory for professors.json and professors_data.js (default: ../frontend)",
+)
+args = parser.parse_args()
+if not args.input_excel.is_file():
+    parser.error(f"Input workbook not found: {args.input_excel}")
+
+wb = openpyxl.load_workbook(args.input_excel, data_only=True)
 
 INST_MAP = {
     'NIT Arunachal Pradesh': 'NIT Arunachal Pradesh',
@@ -220,13 +236,14 @@ print(f"Total unique institutions: {len(set(p['institution'] for p in all_profs)
 print(f"Total unique departments: {len(set(p['department'] for p in all_profs))}")
 
 # Write cleanly to frontend/professors.json and frontend/professors_data.js
-output_json = r'C:\Users\Ansh\OneDrive\Desktop\Hacktoberfest\scholarflow\frontend\professors.json'
-output_js = r'C:\Users\Ansh\OneDrive\Desktop\Hacktoberfest\scholarflow\frontend\professors_data.js'
+args.output_dir.mkdir(parents=True, exist_ok=True)
+output_json = args.output_dir / "professors.json"
+output_js = args.output_dir / "professors_data.js"
 
-with open(output_json, 'w', encoding='utf-8') as f:
+with open(output_json, "w", encoding="utf-8") as f:
     json.dump(all_profs, f, indent=2)
 
-with open(output_js, 'w', encoding='utf-8') as f:
+with open(output_js, "w", encoding="utf-8") as f:
     f.write('window.SCHOLARFLOW_PROFESSORS = ' + json.dumps(all_profs) + ';\n')
 
 print(f"Saved cleanly to {output_json} and {output_js}!")
