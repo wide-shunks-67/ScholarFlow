@@ -110,6 +110,10 @@ npx serve frontend
 
 ---
 
+## Data quality and attribution
+
+The bundled faculty directory includes names, institutions, research areas, and email addresses. This repository does not document the upstream source or refresh date for that dataset. Verify the information and its reuse terms before relying on or redistributing it.
+
 ## 🔒 Privacy & Data Transparency
 
 - **No Remote Servers:** All application logic, search indexing, and profile storage execute 100% inside your browser session.
@@ -121,4 +125,4 @@ npx serve frontend
 
 ## 📜 License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+A license file is not currently present in this repository. Add an explicit code license and document the faculty dataset’s reuse terms before inviting reuse.
